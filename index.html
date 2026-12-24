@@ -106,55 +106,65 @@
       </div>
     </section>
 
-    <!-- Section 3: Objects in Motion Waterfall Catalog -->
-    <section class="catalog-section" id="catalog" aria-label="Objects in Motion curated catalog">
-      <div class="shell">
-        <div class="catalog-head">
-          <h2>Objects in Motion</h2>
-          <button type="button" class="light-switch catalog-switch" data-light-toggle role="switch" aria-checked="false" aria-label="Toggle gallery illumination">
-            <span class="switch-knob" aria-hidden="true"></span>
-            <span class="switch-label" data-light-label>OFF</span>
-          </button>
-        </div>
+    <!-- Section 3: Objects in Motion Interactive WebGL2 Gallery -->
+    <section class="catalog-section motion-gallery" id="catalog" aria-label="Objects in Motion interactive gallery">
+      <div class="mg-stage" id="mg-stage" tabindex="0" aria-label="Objects in Motion gallery. Drag horizontally to browse, click any object to inspect it.">
+        <canvas id="mg-room" aria-hidden="true"></canvas>
+        <div class="mg-room-scrim" id="mg-room-scrim" aria-hidden="true"></div>
+        <div id="mg-shadow" aria-hidden="true"></div>
+        <canvas id="mg-gl" aria-hidden="true"></canvas>
 
-        <div class="filter-bar">
-          <div class="cat-tabs" role="radiogroup" aria-label="Filter by category">
-            <label class="seg-tab"><input type="radio" name="cat-filter" value="all" checked><span>All</span></label>
-            <label class="seg-tab"><input type="radio" name="cat-filter" value="audio"><span>Tech &amp; Audio</span></label>
-            <label class="seg-tab"><input type="radio" name="cat-filter" value="home"><span>Home</span></label>
-            <label class="seg-tab"><input type="radio" name="cat-filter" value="fashion"><span>Fashion</span></label>
-          </div>
-
-          <div class="facet-controls">
-            <div class="search-wrap">
-              <label for="search-input" class="sr-only">Search Zokora catalog</label>
-              <input type="search" id="search-input" placeholder="Search objects..." autocomplete="off">
+        <div class="mg-chrome" id="mg-chrome">
+          <div class="mg-topbar">
+            <div class="cat-tabs" role="radiogroup" aria-label="Filter by category">
+              <label class="seg-tab"><input type="radio" name="cat-filter" value="all" checked><span>All</span></label>
+              <label class="seg-tab"><input type="radio" name="cat-filter" value="audio"><span>Tech &amp; Audio</span></label>
+              <label class="seg-tab"><input type="radio" name="cat-filter" value="home"><span>Home</span></label>
+              <label class="seg-tab"><input type="radio" name="cat-filter" value="fashion"><span>Fashion</span></label>
             </div>
 
-            <label class="facet-range">
-              <span>Max <strong id="price-ceiling-label" class="tabular-val">₦650,000</strong></span>
-              <input type="range" id="price-range" min="100000" max="650000" step="25000" value="650000">
-            </label>
-
-            <label class="facet-select">
-              <span class="sr-only">Minimum rating</span>
-              <select id="rating-select">
-                <option value="0">All ratings</option>
-                <option value="4.6">4.6+ stars</option>
-                <option value="4.8">4.8+ stars</option>
-              </select>
-            </label>
+            <div class="mg-tools">
+              <div class="search-wrap">
+                <label for="search-input" class="sr-only">Search Zokora catalog</label>
+                <input type="search" id="search-input" placeholder="Search objects..." autocomplete="off">
+              </div>
+              <button type="button" class="light-switch catalog-switch" data-light-toggle role="switch" aria-checked="false" aria-label="Toggle gallery illumination">
+                <span class="switch-knob" aria-hidden="true"></span>
+                <span class="switch-label" data-light-label>OFF</span>
+              </button>
+            </div>
           </div>
+
+          <h2 class="mg-brand" id="mg-brand">Objects in Motion</h2>
         </div>
 
-        <p class="catalog-meta tabular-val" id="catalog-count">Showing 12 objects</p>
-        <div class="catalog-grid" id="catalog-grid"></div>
+        <p class="mg-hover-label tabular-val" id="mg-hover-label" aria-hidden="true"></p>
 
-        <div class="empty-state" id="catalog-empty" hidden>
+        <div class="mg-empty" id="catalog-empty" hidden>
           <h3>No matching objects</h3>
-          <p>Try raising the price ceiling or clearing your search query.</p>
+          <p>Clear your search query or switch category to view the full collection.</p>
           <button type="button" class="pill-cta pill-dark" id="reset-filters-btn">Reset filters</button>
         </div>
+
+        <div class="mg-pdp" id="mg-pdp" aria-live="polite" aria-hidden="true">
+          <h3 class="mg-pdp-title" id="mg-pTitle">Arc Aluminum Headphones</h3>
+          <div class="mg-card" id="mg-card" role="dialog" aria-modal="false" aria-labelledby="mg-pTitle">
+            <div class="mg-card-head">
+              <span class="mg-card-meta" id="mg-pMeta"></span>
+              <button type="button" class="wish-inline-btn" id="mg-wish-btn" aria-pressed="false">Save</button>
+            </div>
+            <p class="mg-card-desc" id="mg-pDesc"></p>
+            <div class="mg-finishes" id="mg-finishes" role="group" aria-label="Select finish"></div>
+            <p class="mg-specs" id="mg-pSpecs"></p>
+            <div class="mg-card-foot">
+              <span class="mg-price tabular-val" id="mg-pPrice">₦420,000</span>
+              <button type="button" class="pill-cta pill-dark" id="mg-add-btn">Add to bag</button>
+            </div>
+          </div>
+          <button type="button" class="mg-close" id="mg-close">Close</button>
+        </div>
+
+        <div class="sr-only" id="mg-sr-list" role="list"></div>
       </div>
     </section>
   </main>
@@ -188,42 +198,6 @@
       <p class="giant-wordmark" id="giant-wordmark" aria-hidden="true">ZOKORA</p>
     </div>
   </footer>
-
-  <!-- Quick-View Modal -->
-  <div class="modal-backdrop" id="qv-modal" role="dialog" aria-modal="true" aria-labelledby="qv-title" hidden>
-    <div class="modal-panel">
-      <button type="button" class="close-btn" id="qv-close" aria-label="Close product details">Close</button>
-      <div class="qv-grid">
-        <figure class="qv-media">
-          <img id="qv-img" src="./assets/item-01.webp" alt="">
-        </figure>
-        <div class="qv-body">
-          <div class="qv-head-row">
-            <h2 id="qv-title">Product name</h2>
-            <button type="button" class="wish-inline-btn" id="qv-wish-btn" aria-pressed="false">Save</button>
-          </div>
-          <div class="qv-price-row">
-            <span class="qv-price tabular-val" id="qv-price">₦0</span>
-            <span class="qv-rating tabular-val" id="qv-rating">4.9</span>
-          </div>
-          <p id="qv-desc"></p>
-
-          <fieldset class="finish-fieldset">
-            <legend>Finish</legend>
-            <div class="finish-options" id="qv-finishes"></div>
-          </fieldset>
-
-          <dl class="spec-list">
-            <div class="spec-row"><dt>Material</dt><dd id="qv-material"></dd></div>
-            <div class="spec-row"><dt>Dimensions</dt><dd id="qv-dims"></dd></div>
-            <div class="spec-row"><dt>Dispatch ETA</dt><dd id="qv-eta"></dd></div>
-          </dl>
-
-          <button type="button" class="pill-cta pill-dark full-width" id="qv-add-btn">Add to bag</button>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <!-- Wishlist Slide-Over Drawer -->
   <aside class="drawer" id="wishlist-drawer" aria-label="Saved wishlist" aria-hidden="true">
