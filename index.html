@@ -3,41 +3,57 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#F8F9FB">
-  <title>Zokora | Curated Objects for Daily Ritual</title>
-  <meta name="description" content="Precision audio, tactile homewares, and architectural knitwear curated by Zokora for Lagos same-day dispatch and tracked global delivery.">
+  <meta name="theme-color" content="#000000">
+  <title>Zokora | Objects Shaped for Quiet Rooms</title>
+  <meta name="description" content="Architectural lighting, tactile homewares, precision audio, and merino knitwear curated by Zokora for Lagos same-day dispatch and tracked global delivery.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="./assets/hero-start.webp" fetchpriority="high">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="./assets/hero-nocta-day.webp" fetchpriority="high">
   <link rel="stylesheet" href="./styles.css">
 </head>
-<body>
-  <header class="site-header" id="site-header">
-    <a href="#hero" class="brand" aria-label="Zokora home">ZOKORA</a>
+<body class="is-intro">
+  <!-- Full-screen NOCTA-style opening sequence curtain -->
+  <div class="intro-curtain" id="intro-curtain" aria-hidden="true">
+    <div class="intro-bg" id="intro-bg"></div>
+    <div class="intro-lockup" id="intro-lockup">
+      <div class="intro-word" id="intro-word">ZOKORA</div>
+      <div class="intro-bar" id="intro-bar">
+        <div class="intro-bar-fill" id="intro-bar-fill"></div>
+      </div>
+    </div>
+  </div>
 
-    <nav class="site-nav" aria-label="Primary navigation">
-      <a href="#hero">Showcase</a>
-      <a href="#drops">Drops</a>
-      <a href="#catalog">Marketplace</a>
+  <!-- Slim 56px pure-black architectural header -->
+  <header class="site-header" id="site-header">
+    <nav class="site-nav header-side-el" aria-label="Primary navigation">
+      <a href="#catalog">Shop</a>
+      <a href="#story">Story</a>
+      <a href="#catalog">Catalog</a>
     </nav>
 
-    <div class="header-actions">
-      <div class="currency-switch" role="radiogroup" aria-label="Select currency">
-        <label class="curr-pill"><input type="radio" name="currency" value="NGN" checked><span>NGN ₦</span></label>
-        <label class="curr-pill"><input type="radio" name="currency" value="USD"><span>USD $</span></label>
-      </div>
+    <button type="button" class="brand" id="replay-brand" aria-label="Zokora home, replay opening sequence">ZOKORA</button>
+
+    <div class="header-actions header-side-el">
+      <button type="button" class="curr-btn tabular-val" id="currency-toggle" aria-label="Switch currency">NGN ₦</button>
+
+      <button type="button" class="icon-btn" id="header-search-btn" aria-label="Search marketplace">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.6-3.6"></path>
+        </svg>
+      </button>
 
       <button type="button" class="icon-btn" id="open-wishlist" aria-label="Open saved wishlist">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-          <path d="M12 21s-7.5-4.7-9.6-9.2C.9 8.4 3.1 5 6.8 5c2.2 0 3.9 1.2 5.2 2.8C13.3 6.2 15 5 17.2 5c3.7 0 5.9 3.4 4.4 6.8C19.5 16.3 12 21 12 21z"/>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M12 21s-7.5-4.7-9.6-9.2C.9 8.4 3.1 5 6.8 5c2.2 0 3.9 1.2 5.2 2.8C13.3 6.2 15 5 17.2 5c3.7 0 5.9 3.4 4.4 6.8C19.5 16.3 12 21 12 21z"></path>
         </svg>
         <span class="btn-count tabular-val" data-wish-count>0</span>
       </button>
 
       <button type="button" class="icon-btn" id="open-cart" aria-label="Open shopping bag">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-          <path d="M4 8h16l1 13H3L4 8zM8 8V6a4 4 0 0 1 8 0v2"/>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M4 8h16l1 13H3L4 8zM8 8V6a4 4 0 0 1 8 0v2"></path>
         </svg>
         <span class="btn-count tabular-val" data-cart-count>0</span>
       </button>
@@ -49,92 +65,56 @@
   <div class="mobile-drawer" id="mobile-drawer" hidden>
     <nav class="mobile-nav" aria-label="Mobile navigation">
       <a href="#hero">Showcase</a>
-      <a href="#drops">Studio Drops</a>
-      <a href="#catalog">Marketplace</a>
+      <a href="#story">Story</a>
+      <a href="#catalog">Objects in Motion</a>
     </nav>
     <div class="mobile-curr-row" role="radiogroup" aria-label="Mobile currency selector">
-      <label class="curr-pill"><input type="radio" name="currency-mobile" value="NGN" checked><span>NGN ₦</span></label>
-      <label class="curr-pill"><input type="radio" name="currency-mobile" value="USD"><span>USD $</span></label>
+      <label class="curr-opt"><input type="radio" name="currency-mobile" value="NGN" checked><span>NGN ₦</span></label>
+      <label class="curr-opt"><input type="radio" name="currency-mobile" value="USD"><span>USD $</span></label>
     </div>
   </div>
 
   <main>
-    <!-- Section 1: 320vh Scroll-Exploding Flagship Plinth Theater -->
-    <section class="hero-theater" id="hero" aria-label="Zokora flagship object showcase">
-      <div class="hero-sticky">
-        <div class="hero-canvas-wrap">
-          <canvas id="hero-canvas" width="1440" height="810" aria-label="Flagship audio, kitchenware, and knitwear objects levitating above limestone plinth"></canvas>
-          <img src="./assets/hero-end.webp" alt="Four flagship Zokora objects levitating above a pale limestone plinth" class="hero-static-fallback">
-        </div>
+    <!-- Section 1: Full-Bleed Architectural Daylight / Nocturnal Hero -->
+    <section class="hero-stage" id="hero" aria-label="Zokora flagship lighting showcase">
+      <div class="hero-stage-media" id="hero-stage-media">
+        <img src="./assets/hero-nocta-day.webp" alt="Cobalt ceramic table lamp resting on a white architectural plinth in sunlit slate-blue studio" class="hero-img hero-day">
+        <img src="./assets/hero-nocta-glow.webp" alt="Cobalt ceramic table lamp softly glowing in a darkened nocturnal studio" class="hero-img hero-glow">
+        <div class="hero-readability" aria-hidden="true"></div>
+      </div>
 
-        <div class="hero-overlay">
-          <div class="shell hero-grid">
-            <div class="hero-intro" id="hero-intro">
-              <h1>Objects designed for daily ritual</h1>
-              <p>Precision audio, tactile homewares, and architectural knitwear curated for Lagos same-day dispatch and worldwide delivery.</p>
-              <a href="#catalog" class="btn-primary">Browse marketplace</a>
-            </div>
+      <button type="button" class="light-switch hero-switch" data-light-toggle role="switch" aria-checked="false" aria-label="Toggle studio illumination">
+        <span class="switch-knob" aria-hidden="true"></span>
+        <span class="switch-label" data-light-label>OFF</span>
+      </button>
 
-            <div class="hero-chapter" id="hero-chapter" aria-live="polite" hidden>
-              <h2 id="chapter-title">Audio &amp; Acoustics</h2>
-              <p id="chapter-copy">Tactile aluminum and ceramic forms tuned for quiet studio clarity in modern living rooms.</p>
-              <div class="chapter-actions">
-                <button type="button" class="btn-primary" id="chapter-filter-btn">Explore category</button>
-              </div>
-              <div class="chapter-track" aria-hidden="true">
-                <div class="chapter-fill" id="chapter-fill"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="hero-mobile-cats shell">
-            <button type="button" class="cat-jump-btn" data-jump-cat="audio">Tech &amp; Audio</button>
-            <button type="button" class="cat-jump-btn" data-jump-cat="home">Home</button>
-            <button type="button" class="cat-jump-btn" data-jump-cat="fashion">Fashion</button>
-          </div>
-        </div>
+      <div class="shell hero-content">
+        <h1 class="hero-anim">Where Daily Objects Glow</h1>
+        <p class="hero-sub hero-anim">Sculptural lighting, precision audio, and tactile homewares built for Lagos homes and quiet global spaces.</p>
+        <a href="#catalog" class="pill-cta pill-white hero-anim">Explore</a>
       </div>
     </section>
 
-    <!-- Section 2: Interactive Studio Drops Sliding Strip -->
-    <section class="drops-section" id="drops" aria-label="Interactive flagship studio drops">
-      <div class="shell drops-head">
-        <div>
-          <h2>Flagship studio drops</h2>
-          <p>Slide horizontally to inspect core releases, check live pricing, and jump straight into finish specifications.</p>
-        </div>
-        <div class="drops-controls">
-          <span class="drops-counter tabular-val" id="drops-counter">01 / 06</span>
-          <button type="button" class="pill-btn" id="drops-prev" aria-label="Slide drops left">Prev</button>
-          <button type="button" class="pill-btn" id="drops-next" aria-label="Slide drops right">Next</button>
-        </div>
-      </div>
-
-      <div class="drops-viewport" id="drops-viewport">
-        <div class="drops-track" id="drops-track"></div>
-      </div>
-
-      <div class="shell drops-foot">
-        <span class="drops-hint">Drag sideways or use controls to reveal more pieces</span>
-        <div class="drops-progress" id="drops-progress" role="progressbar" aria-label="Drops scroll progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <div class="drops-thumb" id="drops-thumb"></div>
-        </div>
+    <!-- Section 2: Nocturnal Craft Editorial Feature -->
+    <section class="story-section" id="story" aria-label="Handcrafted nocturnal study">
+      <img src="./assets/editorial-glow.webp" alt="Hand cradling a glowing glass orb suspended beneath a glossy cobalt ceramic pendant lamp in darkness" class="story-img" loading="lazy">
+      <div class="story-scrim" aria-hidden="true"></div>
+      <div class="shell story-content">
+        <h2>Shaped by hand and lit for quiet rooms</h2>
+        <p>Every glazed surface, anodized curve, and woven seam is selected to hold its quiet presence in daylight and reveal warmth once the lamps come on.</p>
+        <button type="button" class="pill-cta pill-white" id="explore-in-use-btn">Explore in use</button>
       </div>
     </section>
 
-    <!-- Section 3: Live Search & Multi-Facet Marketplace -->
-    <section class="catalog-section" id="catalog" aria-label="Zokora full marketplace">
+    <!-- Section 3: Objects in Motion Waterfall Catalog -->
+    <section class="catalog-section" id="catalog" aria-label="Objects in Motion curated catalog">
       <div class="shell">
-        <div class="catalog-top">
-          <div>
-            <h2>Curated marketplace</h2>
-            <p id="catalog-count" class="tabular-val">Showing 12 objects</p>
-          </div>
-
-          <div class="search-wrap">
-            <label for="search-input" class="sr-only">Search Zokora catalog</label>
-            <input type="search" id="search-input" placeholder="Search headphones, kettle, wool, leather..." autocomplete="off">
-          </div>
+        <div class="catalog-head">
+          <h2>Objects in Motion</h2>
+          <button type="button" class="light-switch catalog-switch" data-light-toggle role="switch" aria-checked="false" aria-label="Toggle gallery illumination">
+            <span class="switch-knob" aria-hidden="true"></span>
+            <span class="switch-label" data-light-label>OFF</span>
+          </button>
         </div>
 
         <div class="filter-bar">
@@ -146,33 +126,34 @@
           </div>
 
           <div class="facet-controls">
-            <label class="facet-item">
-              <span>Max price: <strong id="price-ceiling-label" class="tabular-val">₦650,000</strong></span>
+            <div class="search-wrap">
+              <label for="search-input" class="sr-only">Search Zokora catalog</label>
+              <input type="search" id="search-input" placeholder="Search objects..." autocomplete="off">
+            </div>
+
+            <label class="facet-range">
+              <span>Max <strong id="price-ceiling-label" class="tabular-val">₦650,000</strong></span>
               <input type="range" id="price-range" min="100000" max="650000" step="25000" value="650000">
             </label>
 
-            <label class="facet-item">
+            <label class="facet-select">
               <span class="sr-only">Minimum rating</span>
               <select id="rating-select">
                 <option value="0">All ratings</option>
-                <option value="4.5">4.5+ stars</option>
+                <option value="4.6">4.6+ stars</option>
                 <option value="4.8">4.8+ stars</option>
               </select>
-            </label>
-
-            <label class="saved-toggle">
-              <input type="checkbox" id="wishlist-only">
-              <span>Saved only</span>
             </label>
           </div>
         </div>
 
+        <p class="catalog-meta tabular-val" id="catalog-count">Showing 12 objects</p>
         <div class="catalog-grid" id="catalog-grid"></div>
 
         <div class="empty-state" id="catalog-empty" hidden>
-          <h3>No matching objects found</h3>
-          <p>Try widening your price ceiling or clearing the current search term.</p>
-          <button type="button" class="btn-primary" id="reset-filters-btn">Reset filters</button>
+          <h3>No matching objects</h3>
+          <p>Try raising the price ceiling or clearing your search query.</p>
+          <button type="button" class="pill-cta pill-dark" id="reset-filters-btn">Reset filters</button>
         </div>
       </div>
     </section>
@@ -181,9 +162,10 @@
   <footer class="site-footer">
     <div class="shell">
       <div class="footer-grid">
-        <div>
+        <div class="footer-col">
           <p class="footer-brand">ZOKORA</p>
-          <p class="footer-copy">Curated industrial audio, architectural homewares, and tactile apparel stocked in Lagos and shipped worldwide.</p>
+          <p class="footer-copy">Curated industrial lighting, acoustic instruments, and architectural homewares stocked in Lagos and shipped worldwide.</p>
+          <button type="button" class="footer-replay" id="footer-replay-btn">Replay opening</button>
         </div>
 
         <div class="footer-col">
@@ -197,7 +179,7 @@
           <form class="newsletter-form" id="newsletter-form" novalidate>
             <label for="newsletter-email" class="sr-only">Email address</label>
             <input type="email" id="newsletter-email" placeholder="you@domain.com" required>
-            <button type="submit" class="btn-light">Join</button>
+            <button type="submit" class="pill-cta pill-white">Join</button>
           </form>
           <p class="form-msg" id="newsletter-status" aria-live="polite"></p>
         </div>
@@ -218,7 +200,7 @@
         <div class="qv-body">
           <div class="qv-head-row">
             <h2 id="qv-title">Product name</h2>
-            <button type="button" class="wish-inline-btn" id="qv-wish-btn" aria-pressed="false" aria-label="Save to wishlist">Save</button>
+            <button type="button" class="wish-inline-btn" id="qv-wish-btn" aria-pressed="false">Save</button>
           </div>
           <div class="qv-price-row">
             <span class="qv-price tabular-val" id="qv-price">₦0</span>
@@ -227,7 +209,7 @@
           <p id="qv-desc"></p>
 
           <fieldset class="finish-fieldset">
-            <legend>Select finish</legend>
+            <legend>Finish</legend>
             <div class="finish-options" id="qv-finishes"></div>
           </fieldset>
 
@@ -237,52 +219,63 @@
             <div class="spec-row"><dt>Dispatch ETA</dt><dd id="qv-eta"></dd></div>
           </dl>
 
-          <button type="button" class="btn-primary full-width" id="qv-add-btn">Add to bag</button>
+          <button type="button" class="pill-cta pill-dark full-width" id="qv-add-btn">Add to bag</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Slide-Over Cart & Checkout Drawer -->
+  <!-- Wishlist Slide-Over Drawer -->
+  <aside class="drawer" id="wishlist-drawer" aria-label="Saved wishlist" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Saved objects</h2>
+      <button type="button" class="close-btn" id="close-wishlist" aria-label="Close saved wishlist">Close</button>
+    </div>
+    <div class="drawer-body" id="wishlist-items"></div>
+  </aside>
+
+  <!-- Cart & Checkout Slide-Over Drawer (unified smooth scroll) -->
   <aside class="drawer" id="cart-drawer" aria-label="Shopping bag and checkout" aria-hidden="true">
     <div class="drawer-head">
       <h2>Your bag</h2>
       <button type="button" class="close-btn" id="close-cart" aria-label="Close shopping bag">Close</button>
     </div>
 
-    <div class="drawer-body" id="cart-items"></div>
+    <div class="drawer-scroll">
+      <div class="cart-list" id="cart-items"></div>
 
-    <div class="drawer-foot" id="cart-foot">
-      <form class="promo-row" id="promo-form">
-        <label for="promo-input" class="sr-only">Promo code</label>
-        <input type="text" id="promo-input" placeholder="Promo code (try ZOKORA10)" autocomplete="off">
-        <button type="submit" class="pill-btn">Apply</button>
-      </form>
-      <p class="promo-msg" id="promo-status" aria-live="polite"></p>
+      <div class="cart-checkout" id="cart-foot">
+        <form class="promo-row" id="promo-form">
+          <label for="promo-input" class="sr-only">Promo code</label>
+          <input type="text" id="promo-input" placeholder="Promo code (try ZOKORA10)" autocomplete="off">
+          <button type="submit" class="pill-cta pill-dark pill-sm">Apply</button>
+        </form>
+        <p class="promo-msg" id="promo-status" aria-live="polite"></p>
 
-      <fieldset class="ship-fieldset">
-        <legend>Delivery method</legend>
-        <label class="ship-opt"><input type="radio" name="ship-tier" value="lagos" checked><span>Lagos same-day courier</span><strong class="tabular-val" id="ship-lagos-cost">₦6,500</strong></label>
-        <label class="ship-opt"><input type="radio" name="ship-tier" value="global"><span>Global air freight (3 to 5 days)</span><strong class="tabular-val" id="ship-global-cost">₦48,000</strong></label>
-      </fieldset>
+        <fieldset class="ship-fieldset">
+          <legend>Delivery method</legend>
+          <label class="ship-opt"><input type="radio" name="ship-tier" value="lagos" checked><span>Lagos same-day courier</span><strong class="tabular-val" id="ship-lagos-cost">₦6,500</strong></label>
+          <label class="ship-opt"><input type="radio" name="ship-tier" value="global"><span>Global air freight (3 to 5 days)</span><strong class="tabular-val" id="ship-global-cost">₦48,000</strong></label>
+        </fieldset>
 
-      <dl class="totals-list tabular-val">
-        <div><dt>Subtotal</dt><dd id="cart-subtotal">₦0</dd></div>
-        <div id="discount-row" hidden><dt>Discount (10%)</dt><dd id="cart-discount">-₦0</dd></div>
-        <div><dt>Delivery</dt><dd id="cart-shipping">₦6,500</dd></div>
-        <div class="total-line"><dt>Estimated total</dt><dd id="cart-total">₦0</dd></div>
-      </dl>
+        <dl class="totals-list tabular-val">
+          <div><dt>Subtotal</dt><dd id="cart-subtotal">₦0</dd></div>
+          <div id="discount-row" hidden><dt>Discount (10%)</dt><dd id="cart-discount">-₦0</dd></div>
+          <div><dt>Delivery</dt><dd id="cart-shipping">₦6,500</dd></div>
+          <div class="total-line"><dt>Estimated total</dt><dd id="cart-total">₦0</dd></div>
+        </dl>
 
-      <form class="checkout-form" id="checkout-form" novalidate>
-        <input type="text" id="chk-name" placeholder="Full name" required>
-        <input type="email" id="chk-email" placeholder="Email for receipt" required>
-        <button type="submit" class="btn-primary full-width" id="checkout-btn">Place simulated order</button>
-      </form>
-      <p class="order-msg" id="order-status" aria-live="polite"></p>
+        <form class="checkout-form" id="checkout-form" novalidate>
+          <input type="text" id="chk-name" placeholder="Full name" required>
+          <input type="email" id="chk-email" placeholder="Email for receipt" required>
+          <button type="submit" class="pill-cta pill-dark full-width" id="checkout-btn">Place simulated order</button>
+        </form>
+        <p class="order-msg" id="order-status" aria-live="polite"></p>
+      </div>
     </div>
   </aside>
-  <div class="drawer-scrim" id="drawer-scrim" hidden></div>
 
+  <div class="drawer-scrim" id="drawer-scrim" hidden></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="./script.js" defer></script>
